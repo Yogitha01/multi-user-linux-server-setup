@@ -1,0 +1,15 @@
+sudo groupadd devteam
+sudo groupadd opsteam
+sudo useradd -m dev1
+sudo useradd -m dev2
+sudo useradd -m ops1
+sudo useradd -m appuser
+sudo usermod -aG devteam dev1
+sudo usermod -aG devteam dev2
+sudo usermod -aG opsteam ops1
+sudo mkdir -p /company/dev /company/ops /company/app
+sudo chown :devteam /company/dev
+sudo chown :opsteam /company/ops
+sudo chown appuser:appuser /company/app
+sudo chmod 770 /company/dev /company/ops
+sudo chmod 750 /company/app
